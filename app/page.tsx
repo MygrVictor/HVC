@@ -5,6 +5,7 @@ import HubScene from "@/components/HubScene";
 import JsonLd from "@/components/JsonLd";
 import Method from "@/components/Method";
 import RiseText from "@/components/RiseText";
+import SlideRows from "@/components/SlideRows";
 import { faq } from "@/data/faq";
 import { partners } from "@/data/partners";
 import { homeDescription, orgId, pageMeta, websiteId } from "@/data/seo";
@@ -50,7 +51,8 @@ const h2 = "font-display text-[clamp(2.75rem,6.5vw,6rem)] leading-[0.98] max-w-4
 export default function Home() {
   return (
     <>
-      <section id="top" className="bg-bg pb-20 pt-36 sm:pt-44 lg:pb-28">
+      <section id="top" className="relative isolate bg-bg pb-20 pt-36 sm:pt-44 lg:pb-28">
+        <div aria-hidden className="hero-backdrop absolute inset-0 -z-10" />
         <div className={wrap}>
           <RiseText
             as="h1"
@@ -86,9 +88,10 @@ export default function Home() {
         </div>
       </section>
 
+
       <HubScene partners={partners} />
 
-      <section id="services" aria-labelledby="services-title" className="bg-bg py-24 sm:py-32">
+      <section id="services" aria-labelledby="services-title" className="overflow-x-clip bg-bg py-24 sm:py-32">
         <div className={wrap}>
           <RiseText
             as="h2"
@@ -96,7 +99,7 @@ export default function Home() {
             text="De la maquette à la facture, un seul interlocuteur."
             className={h2}
           />
-          <ul className="mt-16 border-t border-fg/20">
+          <SlideRows className="mt-16 border-t border-fg/20">
             {services.map((s) => (
               <li key={s.title} className="border-b border-fg/20">
                 <Link
@@ -111,7 +114,7 @@ export default function Home() {
                 </Link>
               </li>
             ))}
-          </ul>
+          </SlideRows>
         </div>
       </section>
 
@@ -171,35 +174,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="faq" aria-labelledby="faq-title" className="bg-bg py-24 sm:py-32">
-        <div className={`${wrap} grid gap-12 lg:grid-cols-[5fr_7fr] lg:gap-16`}>
-          <div>
-            <RiseText as="h2" id="faq-title" text="Questions fréquentes" className={h2} />
-            <p className="mt-6 max-w-sm text-lg text-muted">
-              Prix, délais, technologies, sous-traitance&nbsp;: ce qu&apos;on me
-              demande le plus souvent avant de commencer.
-            </p>
-          </div>
-          <div className="border-t border-fg/20">
-            {faq.map((f) => (
-              <details key={f.q} className="group border-b border-fg/20">
-                <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-6 [&::-webkit-details-marker]:hidden">
-                  <h3 className="text-xl font-semibold leading-snug sm:text-2xl">{f.q}</h3>
-                  <span
-                    aria-hidden
-                    className="mt-1 grid h-7 w-7 shrink-0 place-items-center rounded-full border-2 border-current text-lg leading-none transition-transform duration-300 group-open:rotate-45"
-                  >
-                    +
-                  </span>
-                </summary>
-                <p className="max-w-2xl pb-8 text-lg leading-relaxed text-muted">{f.a}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-        <JsonLd data={faqLd} />
-      </section>
-
       <section id="contact" aria-labelledby="contact-title" className="bg-bg py-24 sm:py-32">
         <div className={`${wrap} grid gap-12 lg:grid-cols-[5fr_7fr] lg:gap-16`}>
           <div>
@@ -238,6 +212,37 @@ export default function Home() {
           </div>
           <ContactForm bookingHref={isFilled(site.booking) ? "/contact#rdv" : undefined} />
         </div>
+      </section>
+
+      {/* FAQ discrète en bas de page : utile surtout à Google et aux IA */}
+      <section id="faq" aria-labelledby="faq-title" className="scroll-mt-24 border-t border-fg/10 bg-bg py-14 sm:py-16">
+        <div className={`${wrap} grid gap-8 lg:grid-cols-[1fr_3fr] lg:gap-16`}>
+          <div>
+            <h2 id="faq-title" className="font-display text-2xl sm:text-3xl">
+              Questions fréquentes
+            </h2>
+            <p className="mt-3 max-w-xs text-sm text-muted">
+              Prix, délais, technologies, sous-traitance.
+            </p>
+          </div>
+          <div className="grid gap-x-12 md:grid-cols-2">
+            {faq.map((f) => (
+              <details key={f.q} className="group border-b border-fg/10">
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-4 py-4 [&::-webkit-details-marker]:hidden">
+                  <h3 className="text-base font-medium leading-snug">{f.q}</h3>
+                  <span
+                    aria-hidden
+                    className="mt-0.5 shrink-0 text-lg leading-none text-muted transition-transform duration-300 group-open:rotate-45"
+                  >
+                    +
+                  </span>
+                </summary>
+                <p className="pb-5 text-sm leading-relaxed text-muted">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+        <JsonLd data={faqLd} />
       </section>
     </>
   );
