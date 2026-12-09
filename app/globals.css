@@ -1,0 +1,196 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Identité : les couleurs du logo (marine, bleu pétrole, blanc) et une seule police. */
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --fg: #18265a;
+  --muted: #4a587a;
+  --line: #d3deea;
+  --soft: #eaf1f7;
+  --sky: #cfe3f3;
+  --accent: #0f6088;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+/* Titres : version étroite et grasse de la famille */
+.font-display {
+  font-weight: 700;
+  font-stretch: 78%;
+  letter-spacing: -0.025em;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---------- Titres qui montent mot par mot (voir RiseText) ---------- */
+.rv-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-block: 0.12em;
+  margin-block: -0.12em;
+}
+.rv-word {
+  display: inline-block;
+  transform: translateY(118%);
+}
+
+/* ---------- Lignes de services : remplissage au survol ---------- */
+.row {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 0.45s ease;
+}
+.row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.55s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.row:hover::before,
+.row:focus-visible::before {
+  transform: scaleY(1);
+}
+.row:hover,
+.row:focus-visible {
+  color: #fff;
+}
+.row .row-text {
+  transition: color 0.45s ease;
+}
+.row:hover .row-text,
+.row:focus-visible .row-text {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+/* Option choisie dans le formulaire : même remplissage que le survol */
+.row:has(input:checked)::before {
+  transform: scaleY(1);
+}
+.row:has(input:checked) {
+  color: #fff;
+}
+.row:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.row input:checked ~ span span {
+  transform: scale(1);
+}
+
+/* ---------- Méthode : étape active ---------- */
+.step {
+  opacity: 0.28;
+  transition: opacity 0.5s ease;
+}
+.step.is-on {
+  opacity: 1;
+}
+.step-dot {
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease,
+    border-color 0.4s ease;
+}
+.step.is-on .step-dot {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* Sur petit écran les noms seraient illisibles : les logos suffisent */
+@media (max-width: 640px) {
+  .node-label {
+    display: none;
+  }
+}
+
+/* ---------- Changement d'étape du formulaire ---------- */
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.step-in {
+  animation: step-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* ---------- Barre d'envoi du formulaire ---------- */
+@keyframes sending {
+  0% {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  50% {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  51% {
+    transform-origin: right;
+  }
+  100% {
+    transform: scaleX(0);
+    transform-origin: right;
+  }
+}
+
+/* ---------- Mouvement réduit : tout est visible, rien ne bouge ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .rv-word {
+    transform: none;
+  }
+  .step {
+    opacity: 1;
+  }
+  .step-in {
+    animation: none;
+  }
+  [class*="animate-[sending"] {
+    animation: none !important;
+    transform: none;
+  }
+  .hub-sentences {
+    height: auto !important;
+  }
+  .hub-sentence {
+    position: static !important;
+    opacity: 1 !important;
+    margin-bottom: 0.75rem;
+  }
+  .row::before,
+  .row,
+  .row .row-text,
+  .step-dot {
+    transition: none;
+  }
+}

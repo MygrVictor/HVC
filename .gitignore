@@ -1,0 +1,28 @@
+# Dépôt du site uniquement : tout le reste de la racine (CSV de prospection,
+# PDF, notes, images de travail) reste sur ce Mac et n'est jamais versionné.
+/*
+!/.gitignore
+!/.vercelignore
+!/.eslintrc.json
+!/app
+!/components
+!/data
+!/public
+!/package.json
+!/package-lock.json
+!/next.config.ts
+!/postcss.config.mjs
+!/tailwind.config.ts
+!/tsconfig.json
+
+# Fichiers générés ou secrets, même dans les dossiers du site
+node_modules
+.next/
+out/
+.DS_Store
+*.pem
+.env*
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+npm-debug.log*

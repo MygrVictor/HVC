@@ -1,0 +1,16 @@
+# N'envoyer à Vercel que le code du site.
+# Tout le reste de la racine (CSV de prospection, PDF, notes, images de travail)
+# reste sur ce Mac.
+/*
+!/app
+!/components
+!/data
+!/public
+!/package.json
+!/package-lock.json
+!/next.config.ts
+!/next-env.d.ts
+!/postcss.config.mjs
+!/tailwind.config.ts
+!/tsconfig.json
+!/.eslintrc.json
